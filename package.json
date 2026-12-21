@@ -1,0 +1,30 @@
+
+{
+  "name": "automationexercise-playwright-framework",
+  "version": "1.0.0",
+  "description": "End-to-end test automation framework built with Playwright and JavaScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:list": "playwright test --list",
+    "test:report": "playwright show-report",
+    "test:chromium": "playwright test --project=chromium",
+    "test:workers": "playwright test --workers=4",
+    "test:failed": "playwright test --last-failed",
+    "test:ui": "playwright test --ui"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "end-to-end-testing",
+    "javascript",
+    "quality-assurance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3"
+  }
+}
