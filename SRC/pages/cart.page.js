@@ -64,19 +64,38 @@ async verifyCartProductCount(expectedCount) {
   ).toHaveCount(expectedCount);
 }
 
+
 async verifyProductDetailsInCart() {
   const cartRows = this.page.locator('#cart_info tbody tr');
 
   const count = await cartRows.count();
+  expect(count).toBeGreaterThan(0);
 
   for (let i = 0; i < count; i++) {
     const row = cartRows.nth(i);
 
-    await expect(row.locator('.cart_price')).toBeVisible();
-    await expect(row.locator('.cart_quantity')).toBeVisible();
-    await expect(row.locator('.cart_total')).toBeVisible();
+    const priceLocator = row.locator('.cart_price');
+    const quantityLocator = row.locator('.cart_quantity');
+    const totalLocator = row.locator('.cart_total');
+
+    await expect(priceLocator).toBeVisible();
+    await expect(quantityLocator).toBeVisible();
+    await expect(totalLocator).toBeVisible();
+
+    const priceText = await priceLocator.innerText();
+    const quantityText = await quantityLocator.innerText();
+    const totalText = await totalLocator.innerText();
+
+    const price = Number(priceText.replace(/[^\d.]/g, ''));
+    const quantity = Number(quantityText.replace(/[^\d.]/g, ''));
+    const total = Number(totalText.replace(/[^\d.]/g, ''));
+
+    expect(price).toBeGreaterThan(0);
+    expect(quantity).toBeGreaterThan(0);
+    expect(total).toBe(price * quantity);
   }
 }
+
 async proceedToCheckout() {
   await this.page.getByText('Proceed To Checkout', {
     exact: true

@@ -53,9 +53,11 @@ class HomePage extends BasePage {
     await expect(this.recommendedItemsSection).toBeVisible();
   }
 
-  async verifyPageScrolledToTop() {
-    await expect(this.heroText).toBeVisible();
-  }
+ async verifyPageScrolledToTop() {
+  await expect.poll(
+    () => this.page.evaluate(() => window.scrollY)
+  ).toBe(0);
+}
 
   // Recommended items interactions
   async scrollToRecommendedItems() {
