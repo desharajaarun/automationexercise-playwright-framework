@@ -14,7 +14,6 @@ Application Under Test: https://automationexercise.com/
 - Page Object Model (POM)
 - Custom Fixtures
 - Git and GitHub
-- GitHub Actions
 
 ## Framework Features
 
@@ -25,7 +24,6 @@ Application Under Test: https://automationexercise.com/
 - Automated end-to-end testing
 - HTML test reporting
 - Screenshot, video and trace capture on failures
-- GitHub Actions CI integration
 - Cross-browser testing
 
 ## Project Structure
@@ -40,10 +38,6 @@ automationexercise-playwright-framework/
 │   ├── pages/
 │   ├── tests/
 │   └── utils/
-│
-├── .github/
-│   └── workflows/
-│       └── playwright.yml
 │
 ├── playwright.config.js
 ├── package.json
@@ -150,19 +144,6 @@ Generate and view the HTML report:
 ```bash
 npx playwright show-report
 ```
-
-## CI/CD Integration
-
-GitHub Actions is configured to execute automated Playwright tests on repository pushes and pull requests.
-
-The workflow:
-
-- Installs project dependencies.
-- Installs Playwright browsers.
-- Executes automated tests.
-- Uploads the HTML test report as a workflow artifact.
-
-Check the **Actions** tab in this repository for execution results.
 
 ## Application Under Test
 
