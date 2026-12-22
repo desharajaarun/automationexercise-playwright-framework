@@ -4,7 +4,6 @@ const { expect } = require('@playwright/test');
 class ContactUsPage extends BasePage {
   constructor(page) {
     super(page);
-
     // Contact Us page locators
     this.contactUsLink = page.getByRole('link', {
       name: 'Contact us'
@@ -18,14 +17,11 @@ class ContactUsPage extends BasePage {
     this.uploadInput = page.locator('input[name="upload_file"]');
     this.submitButton = page.locator('[data-qa="submit-button"]');
 
-    this.homeLink = page.getByRole('link', { name: 'Home' });
-    this.submissionResponseBody = '';
-    this.successMessage = page
-      .locator('#contact-page')
-      .getByText(
-        'Success! Your details have been submitted successfully.',
-        { exact: true }
-      );
+    this.successMessage = page.locator(
+      '#contact-page .status.alert-success'
+    );
+
+    this.homeLink = page.locator('a.btn.btn-success[href="/"]');
   }
 
   async goToContactUs() {
@@ -50,29 +46,37 @@ class ContactUsPage extends BasePage {
 
     await expect(this.uploadInput).toHaveValue(/testfile\.txt/);
   }
-async submitForm() {
-  const [response] = await Promise.all([
-    this.page.waitForResponse(response => {
-      const url = new URL(response.url());
 
-      return (
-        url.pathname === '/contact_us' &&
-        response.request().method() === 'POST'
+  async submitForm() {
+    // Wait until the website's submit handler is attached
+    await this.page.waitForFunction(() => {
+      const form = document.querySelector('#contact-us-form');
+      const jq = window.jQuery;
+
+      return Boolean(
+        form &&
+        jq &&
+        jq._data(form, 'events')?.submit?.length
       );
-    }),
-    this.submitButton.click()
-  ]);
+    }, null, { timeout: 20000 });
 
-  expect(response.status()).toBe(200);
+    // Accept the confirmation dialog
+    this.page.once('dialog', async dialog => {
+      await dialog.accept();
+    });
 
-  this.submissionResponseBody = await response.text();
-}
+    await this.submitButton.click();
+  }
 
-async verifySubmissionSuccess() {
-  expect(this.submissionResponseBody).toContain(
-    'Success! Your details have been submitted successfully.'
-  );
-}
+  async verifySubmissionSuccess() {
+    await expect(this.successMessage).toBeVisible({
+      timeout: 10000
+    });
+
+    await expect(this.successMessage).toHaveText(
+      'Success! Your details have been submitted successfully.'
+    );
+  }
 
   async goToHome() {
     await this.homeLink.click();
