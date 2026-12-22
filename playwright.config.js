@@ -19,8 +19,9 @@ module.exports = defineConfig({
   workers: 1,
 
   reporter: [
-    ['html', { open: 'never' }]
-  ],
+  ['list'],
+  ['html', { open: 'never' }]
+],
 
   use: {
     baseURL: 'https://automationexercise.com',
@@ -40,12 +41,24 @@ module.exports = defineConfig({
   },
 
   projects: [
-    {
-      name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-      },
+  {
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
     },
-  ],
+  },
+  {
+    name: 'firefox',
+    use: {
+      ...devices['Desktop Firefox'],
+    },
+  },
+  {
+    name: 'webkit',
+    use: {
+      ...devices['Desktop Safari'],
+    },
+  },
+],
 
 });

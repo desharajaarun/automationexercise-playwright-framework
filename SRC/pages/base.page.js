@@ -25,22 +25,16 @@ class BasePage {
     });
   }
 
-
-// Logout user
 async logout() {
   await expect(this.logoutLink).toBeVisible();
 
-  await this.logoutLink.click({
-    noWaitAfter: true
-  });
+  await this.logoutLink.click();
 
-  // Wait until the logout request redirects or reaches its endpoint
   await expect(this.page).toHaveURL(
     /\/(logout|login)(?:\?|$)/,
     { timeout: 30000 }
   );
 
-  // Ensure the browser ends on the login page
   if (this.page.url().includes('/logout')) {
     await this.navigate('/login');
   }
@@ -49,6 +43,7 @@ async logout() {
     timeout: 30000
   });
 }
+
   // Delete account
   async deleteAccount() {
     await expect(this.deleteAccountLink).toBeVisible();

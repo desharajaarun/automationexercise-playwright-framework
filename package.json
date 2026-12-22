@@ -1,4 +1,3 @@
-
 {
   "name": "automationexercise-playwright-framework",
   "version": "1.0.0",
@@ -10,9 +9,13 @@
     "test:list": "playwright test --list",
     "test:report": "playwright show-report",
     "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:cross-browser": "playwright test",
     "test:workers": "playwright test --workers=4",
     "test:failed": "playwright test --last-failed",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:ci": "playwright test"
   },
   "keywords": [
     "playwright",
