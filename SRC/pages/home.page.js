@@ -93,7 +93,7 @@ class HomePage extends BasePage {
   }
 
   async clickScrollUpButton() {
-    await this.scrollUpButton.click();
+    await this.scrollUpButton.click({ force: true });
   }
 
   async scrollToTop() {
